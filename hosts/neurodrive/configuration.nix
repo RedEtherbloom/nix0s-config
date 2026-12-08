@@ -122,7 +122,10 @@
           };
           networking = {
             hostName = "neurodrive";
-            networkmanager.enable = true;
+            networkmanager = {
+              enable = true;
+              unmanaged = ["enp0s25"];
+            };
             interfaces = {
               "enp0s25" = {
                 wakeOnLan.enable = true;
