@@ -11,6 +11,8 @@
           dedicatedServer.openFirewall = true;
           localNetworkGameTransfers.openFirewall = true;
           protontricks.enable = true;
+          gamescopeSession.enable = true;
+          extest.enable = true;
           package = pkgs.steam.override {
             extraArgs = "-silent"; # Disable the GUI popping up on startup
 
