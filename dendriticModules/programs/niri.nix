@@ -14,7 +14,6 @@
         package = pkgs.niri;
       };
     };
-    services.displayManager.defaultSession = "niri";
     systemd.user.services.niri-flake-polkit.enable = false;
     home-manager.sharedModules = [
       self.homeModules.niri

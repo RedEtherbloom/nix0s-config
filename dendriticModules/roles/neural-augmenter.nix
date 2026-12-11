@@ -39,6 +39,7 @@ in {
         self.nixosModules.desktop-streaming
         self.nixosModules.vtubing
         self.nixosModules.umbriel
+        self.nixosModules.noctalia-greeter
       ];
       home-manager.sharedModules = [
         self.homeModules.neural-augmenter
@@ -160,7 +161,6 @@ in {
           steam.importOXRRuntimes = true;
           highPriority = true;
         };
-        displayManager.gdm.enable = true;
         avahi = {
           enable = true;
           nssmdns4 = true;
