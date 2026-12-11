@@ -152,17 +152,6 @@
         ];
       });
 
-      vesktop = pkgs.vesktop.overrideAttrs (_: prevAttrs: {
-        patches =
-          (prevAttrs.patches or [])
-          ++ [
-            (final.fetchurl {
-              url = "https://patch-diff.githubusercontent.com/raw/Vencord/Vesktop/pull/1403.patch";
-              hash = "sha256-v3OZ2w2lQFgmIm6vfWkWbCYQjE9zv6pwP1xTGsDSzNA=";
-            })
-          ];
-      });
-
       proton-ge-bin-rtsp = pkgs.proton-ge-bin.overrideAttrs (finalAttrs: prevAttrs: {
         pname = "proton-ge-bin-rtsp";
         version = "proton-rtsp-11.0-20260609-4";

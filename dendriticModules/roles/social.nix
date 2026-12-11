@@ -24,7 +24,6 @@
         pkgs.beeper
       ];
 
-      programs.vesktop.enable = true;
       services.flatpak.packages = [
         {
           appId = "moe.sable.client";
@@ -49,13 +48,7 @@
             desktopName = "Telegram Desktop Autostart in tray";
             exec = "${pkgs.telegram-desktop}/bin/Telegram -startintray -- %u";
           };
-          vesktop-start-minimized = pkgs.makeDesktopItem {
-            name = "vesktop-start-minimized";
-            desktopName = "Start Vesktop minimized";
-            exec = "${config.programs.vesktop.package}/bin/vesktop --start-minimized %U";
-          };
         in [
-          "${vesktop-start-minimized}/share/applications/${vesktop-start-minimized.name}"
           "${telegram-desktop-in-tray}/share/applications/${telegram-desktop-in-tray.name}"
           "${signal-non-kde}/share/applications/${signal-non-kde.name}"
           "${pkgs.beeper}/share/applications/beepertexts.desktop"
@@ -65,7 +58,7 @@
         name = "Body Doubling Free Movement";
         exec = "${pkgs.xdg-utils}/bin/xdg-open discord://-/channels/887345506190250015/894946556397097000";
         icon = "media-playback-start-symbolic";
-        comment = "Open the free movement channel in Vesktop.";
+        comment = "Open the free movement channel in discord.";
       };
     };
   };
