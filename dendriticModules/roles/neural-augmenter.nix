@@ -2,9 +2,7 @@
   inputs,
   self,
   ...
-}: let
-  base16Scheme = pkgs: "${pkgs.base16-schemes}/share/themes/rose-pine.yaml";
-in {
+}: {
   flake = {
     nixosModules.neural-augmenter = {
       lib,
@@ -22,7 +20,6 @@ in {
     in {
       imports = [
         inputs.nixpkgs.nixosModules.readOnlyPkgs # Set here instead of flake.nix as some platform fixes, e.g. for the Pi kernel for audiosink have to add additional overlays
-        inputs.stylix.nixosModules.stylix
         self.nixosModules.base
         self.nixosModules.office
         self.nixosModules.email
@@ -71,40 +68,7 @@ in {
         };
       };
 
-      stylix = {
-        overlays.enable = false;
-        base16Scheme = base16Scheme pkgs;
-        autoEnable = false;
-        enable = true;
-        fonts = {
-          monospace = {
-            name = "OpenDyslexicM Nerd Font Mono";
-            package = pkgs.nerd-fonts.open-dyslexic;
-          };
-          sansSerif = {
-            name = "OpenDyslexic Nerd Font";
-            package = pkgs.nerd-fonts.open-dyslexic;
-          };
-          serif = {
-            name = "OpenDyslexic Nerd Font";
-            package = pkgs.nerd-fonts.open-dyslexic;
-          };
-          sizes = {
-            applications = 10;
-            desktop = 8;
-            popups = 8;
-            terminal = 10;
-          };
-        };
-        polarity = "dark";
-        targets = {
-          grub = {
-            enable = true;
-            useWallpaper = true;
-          };
-          gtksourceview.enable = lib.mkForce false;
-        };
-      };
+      boot.loader.grub.splashImage = "${secrets}/dotfiles/wallpapers/cyborg_girl_tactical.jpg";
       programs = {
         # Open the ports for KDE-Connect as home manager sadly can't do it
         kdeconnect = {
@@ -753,25 +717,6 @@ in {
                   }
                 ];
               };
-          };
-        };
-
-        stylix = {
-          enable = true;
-          autoEnable = false;
-          inherit (osConfig.stylix) image polarity;
-          base16Scheme = base16Scheme pkgs;
-          opacity.terminal = 0.8;
-          targets = {
-            kde.enable = false;
-            qt.enable = false;
-            rofi.enable = false;
-            emacs.enable = false;
-            lazygit.enable = false;
-            obsidian.enable = false;
-            nixos-icons.enable = false; # Broken targets
-            gtksourceview.enable = lib.mkForce false; # See: Constant rebuilds of e.g. inkscape caused by this
-            kitty.enable = true;
           };
         };
 

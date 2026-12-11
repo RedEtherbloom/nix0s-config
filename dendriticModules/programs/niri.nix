@@ -840,7 +840,6 @@
         };
       };
     };
-    stylix.targets.noctalia-shell.enable = false;
 
     home = {
       # Solution by 0x0013: https://github.com/noctalia-dev/noctalia-shell/issues/2272#issuecomment-4263496085
@@ -911,7 +910,6 @@
     };
     xdg = {
       # cacheFile."noctalia/wallpapers.json".text = builtins.toJSON {
-      #   defaultWallpaper = config.stylix.image;
       # };
       configFile."Thunar/uca.xml".text = ''
         <?xml version="1.0" encoding="UTF-8"?>

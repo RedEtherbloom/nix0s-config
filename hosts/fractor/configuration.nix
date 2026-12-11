@@ -90,8 +90,6 @@
             "dialout"
           ];
         };
-
-        stylix.image = "${secrets}/dotfiles/wallpapers/cyborg_girl_tactical.jpg";
         system.stateVersion = "23.11";
       };
       fractor-hardware-configuration = {

@@ -142,8 +142,6 @@
         inputs.sops-nix.homeManagerModules.sops
         inputs.nix-index-database.homeModules.default
       ];
-      # REFACTOR: Move stylix to toggleable option
-
       config = (
         lib.mkMerge [
           {

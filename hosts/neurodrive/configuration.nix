@@ -329,7 +329,6 @@
               "libvirtd"
             ];
           };
-          stylix.image = "${secrets}/dotfiles/wallpapers/cyborg_girl_tactical.jpg";
 
           programs = {
             coolercontrol.enable = true;
