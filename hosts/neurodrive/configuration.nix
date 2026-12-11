@@ -102,12 +102,14 @@
           };
           fileSystems = {
             "Windows Data" = {
+              enable = false;
               device = "/dev/disk/by-uuid/587488F374FD109E";
               fsType = "ntfs3";
               options = ["nofail"];
               mountPoint = "/mnt/windows_data";
             };
             "Restic Data" = {
+              enable = false;
               device = "/dev/mapper/restic_storage--4096bsize-restic_storage";
               fsType = "ext4";
               options = ["nofail"];
@@ -183,7 +185,7 @@
               openFirewall = true;
             };
             restic.server = rec {
-              enable = true;
+              enable = false;
               privateRepos = true;
               dataDir = "${config.fileSystems."Restic Data".mountPoint}/restic";
               port = 8193;
@@ -208,7 +210,7 @@
             };
             udev.extraRules = ''
               SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", SYMLINK+="zigbee-ap"
-              ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="1", RUN+="${pkgs.hdparm}/bin/hdparm -B 90 -S 41 /dev/%k"
+              ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="1", RUN+="${pkgs.hdparm}/bin/hdparm -B 90 -S 20 /dev/%k"
             '';
             navidrome = {
               enable = true;
@@ -308,7 +310,7 @@
               after = [
                 "mnt-cryptostorage.mount"
               ];
-              serviceConfig.BindReadOnlyPaths = ["${config.fileSystems."Crypto Storage".mountPoint}/inf/Torrent/Finished/lidarr"];
+              serviceConfig.BindReadOnlyPaths = ["${config.fileSystems."Crypto Storage".mountPoint}/inf/Torrent/Finished/lidarr" "${config.fileSystems."Crypto Storage".mountPoint}/inf/Media"];
             };
           };
 
@@ -390,7 +392,10 @@
               format = "binary";
             };
             "restic_server/restic.key" = {
-              owner = "restic";
+              owner =
+                if config.services.restic.server.enable
+                then "restic"
+                else "root";
               format = "binary";
               sopsFile = "${secrets}/secrets/neurodrive/restic_server/restic.key";
             };
@@ -485,10 +490,10 @@
         programs = {
           btop.package = pkgs.btop-cuda;
           niri.settings.binds."Mod+Ctrl+Equal" = {
-            hotkey-overlay.title = "Reset displays to dual layout";
+            hotkey-overlay.title = "Reset displays to normal layout";
             allow-inhibiting = false;
             allow-when-locked = true;
-            action.spawn = lib.strings.splitString " " "${pkgs.shikane}/bin/shikanectl switch dual";
+            action.spawn = lib.strings.splitString " " "${pkgs.shikane}/bin/shikanectl switch Work";
           };
         };
 
@@ -537,7 +542,7 @@
         systemd.user = {
           services."morning-layout-niri" = {
             Unit = {
-              Description = "Switch back to a defined easy layout in the morning, for a blank slate.";
+              Description = "Switch back to a defined normal layout in the morning, for a blank slate.";
               ConditionEnvironment = lib.mkForce [
                 "WAYLAND_DISPLAY"
                 "XDG_CURRENT_DESKTOP=niri"
@@ -545,7 +550,7 @@
             };
             Service = {
               Type = "oneshot";
-              ExecStart = "${pkgs.shikane}/bin/shikanectl switch dual";
+              ExecStart = "${pkgs.shikane}/bin/shikanectl switch Work";
             };
           };
           timers."morning-layout-niri" = {
