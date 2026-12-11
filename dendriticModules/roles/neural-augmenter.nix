@@ -500,6 +500,9 @@ in {
               pkgs.python314Packages.pyflakes
               pkgs.python314Packages.pytest
               pkgs.scrot
+              # alarm-clock
+              pkgs.mpg123
+              pkgs.libnotify
 
               pkgs.blanket # Local noise generator
 
