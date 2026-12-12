@@ -220,11 +220,13 @@
               "docker.io"
               "quay.io"
               "mirror.gcr.io"
+              "ghcr.io"
             ];
             registry = [
               {location = "docker.io";}
               {location = "quay.io";}
               {location = "mirror.gcr.io";} # Google mirror
+              {location = "ghcr.io";} # GitHub containers
             ];
           };
         };
