@@ -21,7 +21,6 @@
         pkgs.threema-desktop
 
         pkgs.mumble
-        pkgs.beeper
       ];
 
       services.flatpak.packages = [
@@ -51,7 +50,6 @@
         in [
           "${telegram-desktop-in-tray}/share/applications/${telegram-desktop-in-tray.name}"
           "${signal-non-kde}/share/applications/${signal-non-kde.name}"
-          "${pkgs.beeper}/share/applications/beepertexts.desktop"
         ];
       };
       xdg.desktopEntries.body-doubling = {
