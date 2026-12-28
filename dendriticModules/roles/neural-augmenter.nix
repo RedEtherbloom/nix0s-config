@@ -309,6 +309,9 @@
       system.extraDependencies = [
         pkgs.base16-schemes
       ];
+      services.printing.drivers = [
+        pkgs.brlaser
+      ];
     };
 
     homeModules.neural-augmenter = {
