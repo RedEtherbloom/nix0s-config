@@ -32,6 +32,11 @@
           appId = "com.discordapp.Discord";
           origin = "flathub";
         }
+        {
+          # Super useful for managing flatpak permissions!
+          appId = "com.github.tchx84.Flatseal";
+          origin = "flathub";
+        }
       ];
       xdg.autostart = lib.mkIf config.roles.social.autostart {
         enable = true;
