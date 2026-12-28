@@ -37,6 +37,7 @@
         self.nixosModules.vtubing
         self.nixosModules.umbriel
         self.nixosModules.noctalia-greeter
+        self.nixosModules.luciole
       ];
       home-manager.sharedModules = [
         self.homeModules.neural-augmenter

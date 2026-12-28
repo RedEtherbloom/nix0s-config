@@ -68,6 +68,7 @@
     };
     nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+    luciole.url = "github:noctalia-dev/luciole/cachix";
   };
 
   outputs = inputs:
@@ -220,6 +221,7 @@
             };
           };
           formatter = pkgs.alejandra;
+          # IDEA: Automatically setup and update pre-commit in this repo. Potentially a good use case for devenv
           devShells.default = pkgs.mkShell {
             buildInputs = [
               pkgs.lixPackageSets.latest.lix
@@ -237,7 +239,6 @@
               pkgs.deploy-rs.deploy-rs
             ];
           };
-          # checks = builtins.mapAttrs (system: deployLib: (pkgs.lib.debug.trace self deployLib.deployChecks) (pkgs.lib.debug.trace self self.deploy)) pkgs.deploy-rs.lib;
           checks = pkgs.deploy-rs.lib.deployChecks self.deploy;
         };
       }
