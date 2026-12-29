@@ -38,6 +38,7 @@
         self.nixosModules.umbriel
         self.nixosModules.noctalia-greeter
         self.nixosModules.luciole
+        self.nixosModules.emacs
       ];
       home-manager.sharedModules = [
         self.homeModules.neural-augmenter
@@ -445,37 +446,6 @@
               pkgs.wdisplays
               pkgs.wev
 
-              # Emacs
-              pkgs.gitFull
-              pkgs.ripgrep
-              pkgs.coreutils
-              pkgs.fd
-              pkgs.clang
-              pkgs.pandoc # Markdown
-              pkgs.gopls
-              pkgs.gomodifytags
-              pkgs.gotests
-              pkgs.gore
-              pkgs.ledger # Compatible with hledger?
-              pkgs.nixfmt # Mostly to get rid of the warning.
-              pkgs.isort
-              pkgs.pipenv
-              pkgs.uv
-              pkgs.go-grip
-              pkgs.gnumake
-              pkgs.cmake
-              pkgs.libtool
-              pkgs.bash
-              pkgs.nodejs
-              pkgs.graphviz-nox
-              pkgs.python314Packages.black
-              pkgs.python314Packages.pyflakes
-              pkgs.python314Packages.pytest
-              pkgs.scrot
-              # alarm-clock
-              pkgs.mpg123
-              pkgs.libnotify
-
               pkgs.blanket # Local noise generator
 
               config.services.activitywatch.package
@@ -524,7 +494,6 @@
             SSH_ASKPASS = askpass_helper;
           };
           sessionPath = [
-            "$HOME/.emacs.d/bin" # TODO: Move to emacs role
             "$HOME/.cargo/bin" # TODO: Move to rust dev
           ];
           pointerCursor = {
@@ -548,14 +517,6 @@
             indicator = true;
             package = pkgs.kdePackages.kdeconnect-kde;
           };
-          emacs = {
-            enable = true;
-            client.enable = true;
-            defaultEditor = true;
-            socketActivation.enable = true;
-            startWithUserSession = true;
-          };
-
           activitywatch = {
             enable = true;
             package = pkgs.aw-server-rust;
@@ -592,10 +553,6 @@
           bat.enable = true;
           fish.enable = true;
           sioyek.enable = true;
-          emacs = {
-            enable = true;
-            package = pkgs.emacs;
-          };
           vim.defaultEditor = false;
           mpv = {
             enable = true;
@@ -748,9 +705,6 @@
           sopsFile = "${secrets}/secrets/services/home-assistant.yaml";
           key = "access_tokens/cli";
         };
-        # TODO: Neccessary?
-        systemd.user.services.emacs.Unit.X-SwitchMethod = "keep-old";
-        systemd.user.sockets.emacs.Unit.X-SwitchMethod = "keep-old";
       };
     };
   };
