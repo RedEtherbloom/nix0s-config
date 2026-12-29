@@ -230,7 +230,8 @@
           };
 
           hardware = {
-            logitech.wireless.enable = true;
+            # FIX: 28-12-2026
+            # logitech.wireless.enable = true;
             graphics = {
               enable = true;
               enable32Bit = true;
@@ -352,7 +353,7 @@
               pkgs.cachix
               pkgs.cudaPackages.cudatoolkit
               pkgs.cudaPackages.cudnn
-              pkgs.nvtopPackages.full
+              pkgs.nvtop
               pkgs.smartmontools
 
               # For VM-Host functionalities
@@ -467,7 +468,8 @@
       ...
     }: {
       imports = [
-        self.homeModules.solaar
+        # FIX: 28-12-2026
+        # self.homeModules.solaar
       ];
 
       config = {

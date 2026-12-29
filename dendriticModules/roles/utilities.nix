@@ -116,10 +116,7 @@
             ]
             ++ lib.optionals cfg.htop [pkgs.htop]
             ++ lib.optionals cfg.cmdFileManagers [
-              pkgs.ranger
-              pkgs.dust
               pkgs.dua
-              pkgs.ncdu
               pkgs.yazi # Rust based
             ]
             ++ lib.optionals cfg.networkUtils [

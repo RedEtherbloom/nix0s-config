@@ -144,7 +144,7 @@
             # IDEA: Reference main dev-shell
             ++ lib.optionals cfg.nix (
               [
-                pkgs.lixPackageSets.latest.nixos-rebuild-ng
+                pkgs.lixPackageSets.latest.nixos-rebuild
                 pkgs.lixPackageSets.latest.nix-fast-build
                 pkgs.lixPackageSets.latest.nix-direnv
                 pkgs.lixPackageSets.latest.nix-init
@@ -153,7 +153,8 @@
                 pkgs.lixPackageSets.latest.colmena
                 pkgs.lixPackageSets.latest.nixpkgs-review
                 pkgs.lixPackageSets.latest.nix-eval-jobs
-                pkgs.lixPackageSets.latest.nix-du
+                # FIX: 28-12-2026
+                pkgs.nixpkgs-unstable-small.lixPackageSets.latest.nix-du
                 pkgs.lixPackageSets.latest.nurl
               ]
               ++ [
@@ -167,7 +168,7 @@
               pkgs.kicad-small
             ]
             ++ lib.optionals cfg.three-d-printing [
-              pkgs.prusa-slicer
+              pkgs.nixpkgs-unstable-small.prusa-slicer
             ]
             ++ lib.optionals cfg.reverseEngineering [
               pkgs.ghidra
@@ -186,14 +187,18 @@
               pkgs.git-filter-repo
             ]
             ++ lib.optionals cfg.mcu [
-              pkgs.platformio
+              # FIX: Disabled 28-12-2026, due to broken build
+              # pkgs.platformio
               pkgs.esptool
               pkgs.espflash
               pkgs.probe-rs-tools
             ];
 
           programs.go.enable = cfg.go;
-          programs.devenv.enable = true;
+          programs.devenv = {
+            enable = true;
+            package = pkgs.nixpkgs-unstable-small.devenv;
+          };
         }
         (lib.mkIf cfg.git {
           sops.templates."git-smtp-password".content = ''

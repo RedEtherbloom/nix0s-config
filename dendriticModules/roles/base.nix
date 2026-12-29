@@ -28,7 +28,7 @@
         home-manager.sharedModules = [
           self.homeModules.base
         ];
-        system.build.nixos-rebuild = lib.mkForce pkgs.lixPackageSets.latest.nixos-rebuild-ng;
+        system.build.nixos-rebuild = lib.mkForce pkgs.lixPackageSets.latest.nixos-rebuild;
         security.pki.certificateFiles = ["${secrets}/secrets/root_ca/root_ca.crt"];
 
         services = {
@@ -57,7 +57,7 @@
           # Fallback in case of e.g. broken system
           vim = {
             enable = true;
-            defaultEditor = lib.mkDefault true; # TODO: Change to emacs
+            defaultEditor = lib.mkDefault true;
           };
           fish.enable = true;
           starship.enable = true;

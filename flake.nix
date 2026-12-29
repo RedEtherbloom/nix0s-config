@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-unstable-small.url = "github:NixOS/nixpkgs/nixos-unstable-small";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
     import-tree.url = "github:vic/import-tree";
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware/master";
@@ -225,13 +225,14 @@
           devShells.default = pkgs.mkShell {
             buildInputs = [
               pkgs.lixPackageSets.latest.lix
-              pkgs.lixPackageSets.latest.nixos-rebuild-ng
+              pkgs.lixPackageSets.latest.nixos-rebuild
               pkgs.lixPackageSets.latest.nix-direnv
               pkgs.lixPackageSets.latest.nix-init
               pkgs.lixPackageSets.latest.nurl
               pkgs.lixPackageSets.latest.nix-update
               pkgs.lixPackageSets.latest.colmena
-              pkgs.lixPackageSets.latest.nix-du
+              # FIX: 28-12-2026
+              pkgs.nixpkgs-unstable-small.lixPackageSets.latest.nix-du
               pkgs.pre-commit
               pkgs.alejandra
               pkgs.nh

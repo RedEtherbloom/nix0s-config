@@ -105,7 +105,8 @@
 
       services = {
         udev.packages = [
-          pkgs.platformio-core
+          # FIX: Disabled 28-12-2026, due to broken build
+          # pkgs.platformio-core
           pkgs.probe-rs-tools
         ];
         colord.enable = true;
@@ -404,7 +405,8 @@
               pkgs.hledger
               pkgs.hledger-ui
               pkgs.hledger-web
-              pkgs.hledger-fmt
+              # FIX: 28-12-2026
+              # pkgs.hledger-fmt
               pkgs.aqbanking
 
               pkgs.wayvr
