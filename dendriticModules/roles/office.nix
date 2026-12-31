@@ -9,6 +9,7 @@
       hardware.sane = {
         enable = true;
         drivers.scanSnap.enable = true;
+        disabledDefaultBackends = ["v4l"];
       };
     };
     homeModules.office = {pkgs, ...}: {
