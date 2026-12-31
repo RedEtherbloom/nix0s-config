@@ -70,7 +70,15 @@
         };
       };
 
-      boot.loader.grub.splashImage = "${secrets}/dotfiles/wallpapers/cyborg_girl_tactical.jpg";
+      boot.loader.grub = {
+        splashImage = "${
+          pkgs.runCommandLocal "convert-image" {}
+          ''
+                        mkdir -p $out
+            						${pkgs.imagemagick}/bin/magick ${secrets}/dotfiles/wallpapers/cyborg_girl_tactical.jpg $out/wallpaper.png
+          ''
+        }/wallpaper.png";
+      };
       programs = {
         # Open the ports for KDE-Connect as home manager sadly can't do it
         kdeconnect = {
@@ -491,6 +499,7 @@
             # QT_LOGGING_RULES = "*.debug=true";
             NIXOS_OZONE_WL = "1"; # Native Wayland for Chromium apps
             # EXPERIMENT: Try if noctalia automatically picks up the slack
+            # TODO: How to debug if this sabotages noctalia's polkit?
             SUDO_ASKPASS = askpass_helper;
             SSH_ASKPASS = askpass_helper;
           };
