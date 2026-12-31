@@ -10,13 +10,6 @@
   }: {
     overlayAttrs = config.packages;
     packages = {
-      koboldcpp-with-psutil = pkgs.koboldcpp.overrideAttrs (
-        _: pythonPrev: {
-          pythonInputs =
-            pythonPrev.pythonInputs ++ (builtins.attrValues {inherit (final.python3Packages) psutil;});
-        }
-      );
-
       gnupg-with-pin-caching = pkgs.gnupg.overrideAttrs (
         _: prevAttrs: {
           # Address missing pin caching https://dev.gnupg.org/T7041
