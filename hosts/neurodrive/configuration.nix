@@ -462,6 +462,7 @@
       };
     };
     homeModules.neurodrive = {
+      config,
       lib,
       osConfig,
       pkgs,
@@ -571,6 +572,18 @@
             command = "${pkgs.systemd}/bin/systemctl start --user morning-layout-niri.service";
           }
         ];
+
+        systemd.user.services."podman-qbittorrent" = {
+          Unit = {
+            Description = "Automatically start torrent compose setup.";
+          };
+          Service = {
+            Type = "exec";
+            ExecStart = "${lib.getExe pkgs.podman-compose} -f Docker-Compose_minimum.yml up";
+            WorkingDirectory = "${config.home.homeDirectory}/Projects/docker-qbittorrent-wireguard/";
+          };
+          Install.WantedBy = ["default.target"];
+        };
       };
     };
   };
