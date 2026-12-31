@@ -393,6 +393,7 @@
 
               pkgs.scrcpy
               pkgs.android-tools
+              pkgs.android-studio
 
               pkgs.podman
               pkgs.dive
